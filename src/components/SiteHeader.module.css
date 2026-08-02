@@ -1,0 +1,112 @@
+.nav {
+  position: relative;
+  z-index: 10;
+  height: 102px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand > span:first-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  font: 700 17px/1 Georgia, serif;
+}
+
+.brandCopy {
+  color: #b9bcb7;
+  font-size: 8px;
+  line-height: 1.15;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.nav nav a {
+  position: relative;
+  color: #b7bab5;
+  transition: color .25s ease;
+}
+
+.nav nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--lime);
+  transform: scaleX(0);
+  transition: transform .25s ease;
+}
+
+.nav nav a:hover {
+  color: white;
+}
+
+.nav nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.availability {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b7bab5;
+}
+
+.availabilityDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 15px rgba(130, 239, 185, .8);
+  animation: breathe 2.3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: .42;
+    transform: scale(.8);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+    height: 84px;
+  }
+
+  .nav nav {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .availability {
+    font-size: 0;
+  }
+
+  .availability::after {
+    content: "Available";
+    font-size: 9px;
+  }
+}
